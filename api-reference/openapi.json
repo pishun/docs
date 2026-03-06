@@ -1,72 +1,34 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "OpenAPI Plant Store",
-    "description": "A sample API that uses a plant store as an example to demonstrate features in the OpenAPI specification",
-    "license": {
-      "name": "MIT"
-    },
-    "version": "1.0.0"
+    "title": "Device Management API",
+    "description": "设备管理相关接口",
+    "version": "2.1.0"
   },
   "servers": [
     {
-      "url": "http://sandbox.mintlify.com"
+      "url": "https://iot-simlessly-qa.staging.redteatest.com/api/device-mgmt",
+      "description": "Generated server url"
     }
   ],
-  "security": [
+  "tags": [
     {
-      "bearerAuth": []
+      "name": "(OpenApi) 设备Ac管理",
+      "description": "(OpenApi) 设备AC管理"
     }
   ],
   "paths": {
-    "/plants": {
-      "get": {
-        "description": "Returns all plants from the system that the user has access to",
-        "parameters": [
-          {
-            "name": "limit",
-            "in": "query",
-            "description": "The maximum number of results to return",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Plant response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Plant"
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Unexpected error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
+    "/v1/profile/activate/result/api/v1/result/notification": {
       "post": {
-        "description": "Creates a new plant in the store",
+        "tags": [
+          "cmp-notification-controller"
+        ],
+        "operationId": "receiveProfileActivationResult",
         "requestBody": {
-          "description": "Plant to add to the store",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/NewPlant"
+                "$ref": "#/components/schemas/ProfileActivationResultReq"
               }
             }
           },
@@ -74,21 +36,21 @@
         },
         "responses": {
           "200": {
-            "description": "plant response",
+            "description": "OK",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/Plant"
+                  "$ref": "#/components/schemas/BooleanRes"
                 }
               }
             }
           },
           "400": {
-            "description": "unexpected error",
+            "description": "Bad Request",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/Error"
+                  "$ref": "#/components/schemas/BaseRespWrapper"
                 }
               }
             }
@@ -96,14 +58,1350 @@
         }
       }
     },
-    "/plants/{id}": {
-      "delete": {
-        "description": "Deletes a single plant based on the ID supplied",
+    "/v1/profile/activate/result": {
+      "post": {
+        "tags": [
+          "cmp-notification-controller"
+        ],
+        "operationId": "receiveProfileActivationResult_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileActivationResultReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/vehicle/replacement": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "换件",
+        "operationId": "replacement",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VehicleReplacementReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/vehicle/batch/sync": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "批量同步车辆",
+        "operationId": "syncVehicleInfo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncVehicleReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncVehicleResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/profile/apply": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "lpa码号下发",
+        "operationId": "lpaProfileApply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LpaProfileApplyReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LpaDataInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/notify/config/delete": {
+      "post": {
+        "tags": [
+          "(Open)通知配置"
+        ],
+        "summary": "删除配置",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "platformName",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/notify/config/addOrUpdate": {
+      "post": {
+        "tags": [
+          "(Open)通知配置"
+        ],
+        "summary": "更新或新增配置",
+        "operationId": "addOrUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenNotifyConfigReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/lpa/provisioning/switch": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "lpa切换种子码号",
+        "operationId": "lpaProvisioningSwitchProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProvisioningSwitchReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LpaDataInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/lpa/profile/info": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "lpa码号查询",
+        "operationId": "lpaProfileInfo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileInfoInspectReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileInfoResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/lpa/profile/downloadOrSwitch": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "lpa下载或切换码号",
+        "operationId": "lpaSwitchProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadOrSwitchProfileReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LpaDataInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/lpa/enable/profile": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "lpa切换码号",
+        "operationId": "lpaEnableProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileInfoReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LpaDataInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/lpa/download/profile": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "lpa下载码号",
+        "operationId": "downloadProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadProfileReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LpaDataInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/lpa/delete/profile": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "lpa删除码号",
+        "operationId": "lpaDeleteProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteProfileReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LpaDataInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/esim/profile/switch": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "切换码号",
+        "operationId": "switchProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchProfileReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/esim/profile/delete": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "删除码号",
+        "operationId": "deleteProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteProfileReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/esim/batch/device/import": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "批量导入设备",
+        "operationId": "batchImportDevice",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchImportDeviceReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenAPIBatchResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/esim/batch/ac/import": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "批量导入AC",
+        "operationId": "batchImportAc",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchImportAcReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenAPIBatchResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/device/profile/enable/{profileCode}": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "启用设备码号",
+        "operationId": "enable",
+        "parameters": [
+          {
+            "name": "profileCode",
+            "in": "path",
+            "description": "设备码号编号",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "设备码号编号"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/er/device/profile/enable/{profileCode}": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "启用设备码号",
+        "operationId": "enable_1",
+        "parameters": [
+          {
+            "name": "profileCode",
+            "in": "path",
+            "description": "设备码号编号",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "设备码号编号"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/device/profile/download": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "下载设备码号",
+        "operationId": "download",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadAc"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResString"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/er/device/profile/download": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "下载设备码号",
+        "operationId": "download_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadAc"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResString"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/er/device/profile/disable/{profileCode}": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "停用设备码号",
+        "operationId": "disable",
+        "parameters": [
+          {
+            "name": "profileCode",
+            "in": "path",
+            "description": "设备码号编号",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "设备码号编号"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/device/profile/disable/{profileCode}": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "停用设备码号",
+        "operationId": "disable_1",
+        "parameters": [
+          {
+            "name": "profileCode",
+            "in": "path",
+            "description": "设备码号编号",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "设备码号编号"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/er/device/profile/delete/{profileCode}": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "删除设备码号",
+        "operationId": "delete_1",
+        "parameters": [
+          {
+            "name": "profileCode",
+            "in": "path",
+            "description": "设备码号编号",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "设备码号编号"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteProfileResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/device/profile/delete/{profileCode}": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "删除设备码号",
+        "operationId": "delete_2",
+        "parameters": [
+          {
+            "name": "profileCode",
+            "in": "path",
+            "description": "设备码号编号",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "设备码号编号"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteProfileResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/device/inspect/{deviceCode}": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "设备网络查询",
+        "operationId": "inspect",
+        "parameters": [
+          {
+            "name": "deviceCode",
+            "in": "path",
+            "description": "设备编号",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "设备编号"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/er/device/inspect/{deviceCode}": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "设备网络查询",
+        "operationId": "inspect_1",
+        "parameters": [
+          {
+            "name": "deviceCode",
+            "in": "path",
+            "description": "设备编号",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "设备编号"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/device/delete/{deviceCode}": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "删除设备",
+        "operationId": "deleteDevice",
+        "parameters": [
+          {
+            "name": "deviceCode",
+            "in": "path",
+            "description": "设备code",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "设备code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/er/device/delete/{deviceCode}": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "删除设备",
+        "operationId": "deleteDevice_1",
+        "parameters": [
+          {
+            "name": "deviceCode",
+            "in": "path",
+            "description": "设备code",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "设备code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/device/addOrUpdate": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "添加或更新设备",
+        "operationId": "addOrUpdate_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddOrUpdateDeviceReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResListAddOrUpdateDeviceRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/er/device/addOrUpdate": {
+      "post": {
+        "tags": [
+          "Open设备管理"
+        ],
+        "summary": "添加或更新设备",
+        "operationId": "addOrUpdate_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddOrUpdateDeviceReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResListAddOrUpdateDeviceRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/device/ac/importAndAllocate": {
+      "post": {
+        "tags": [
+          "(OpenApi) 设备Ac管理"
+        ],
+        "summary": "批量导入并分配AC",
+        "description": "批量导入并分配AC",
+        "operationId": "importAndAllocate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceImportAndAllocateReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenImportAndAllocateRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/device/ac/download": {
+      "post": {
+        "tags": [
+          "(OpenApi) 设备Ac管理"
+        ],
+        "summary": "下载设备码号",
+        "operationId": "download_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenDownloadAc"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResString"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/batch/task/{id}/download": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "任务结果下载",
+        "operationId": "taskResultDownload",
         "parameters": [
           {
             "name": "id",
             "in": "path",
-            "description": "ID of plant to delete",
+            "description": "任务ID",
             "required": true,
             "schema": {
               "type": "integer",
@@ -112,16 +1410,595 @@
           }
         ],
         "responses": {
-          "204": {
-            "description": "Plant deleted",
-            "content": {}
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanRes"
+                }
+              }
+            }
           },
           "400": {
-            "description": "unexpected error",
+            "description": "Bad Request",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/Error"
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/batch/profile/allocation": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "分配码号",
+        "operationId": "batchAllocationProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchAllocationAcReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenAPIBatchResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/apn/query": {
+      "post": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "根据ICCID查询APN信息",
+        "operationId": "queryApn",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenAPIApnQueryReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryApnInfoResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/profile/group/list": {
+      "get": {
+        "tags": [
+          "(Open)码号组相关"
+        ],
+        "summary": "获取码号组列表",
+        "operationId": "acGroupList",
+        "parameters": [
+          {
+            "name": "acGroupListQuery",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/AcGroupListQuery"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDataQueryProfileGroupListResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/esim/device/list": {
+      "get": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "查询设备列表",
+        "operationId": "queryDeviceList",
+        "parameters": [
+          {
+            "name": "pageNum",
+            "in": "query",
+            "description": "页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "description": "页码",
+              "example": 1,
+              "minimum": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "description": "页大小",
+              "example": 10,
+              "maximum": 1000,
+              "minimum": 1
+            },
+            "example": 10
+          },
+          {
+            "name": "imei",
+            "in": "query",
+            "description": "IMEI(IMEI或EID必填)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "imei",
+              "example": 10
+            },
+            "example": 10
+          },
+          {
+            "name": "eid",
+            "in": "query",
+            "description": "EID(IMEI或EID必填)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "eid",
+              "example": 1
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDataDeviceResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/esim/device/detail": {
+      "get": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "查询设备详情",
+        "operationId": "queryDeviceDetail",
+        "parameters": [
+          {
+            "name": "eid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "imei",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceDetailResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/esim/ac/list": {
+      "get": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "查询AC列表",
+        "operationId": "queryAcList",
+        "parameters": [
+          {
+            "name": "pageNum",
+            "in": "query",
+            "description": "页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "description": "页码",
+              "example": 1,
+              "minimum": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "description": "页大小",
+              "example": 10,
+              "maximum": 1000,
+              "minimum": 1
+            },
+            "example": 10
+          },
+          {
+            "name": "iccid",
+            "in": "query",
+            "description": "ICCID(必填)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "iccid"
+            }
+          },
+          {
+            "name": "imei",
+            "in": "query",
+            "description": "IMEI(IMEI或EID必填)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "imei",
+              "example": 10
+            },
+            "example": 10
+          },
+          {
+            "name": "eid",
+            "in": "query",
+            "description": "EID(IMEI或EID必填)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "eid",
+              "example": 1
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDataOpenQueryAcListItemResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/esim/ac/group/list": {
+      "get": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "查询AC分组列表",
+        "operationId": "queryAcGroupList",
+        "parameters": [
+          {
+            "name": "pageNum",
+            "in": "query",
+            "description": "页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "description": "页码",
+              "example": 1,
+              "minimum": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "description": "页大小",
+              "example": 10,
+              "maximum": 1000,
+              "minimum": 1
+            },
+            "example": 10
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDataOpenQueryAcGroupListResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/eim/all": {
+      "get": {
+        "tags": [
+          "(Open)Eim"
+        ],
+        "summary": "获取所有EIM信息",
+        "operationId": "all",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenEimLabelValueRes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/carrier/list": {
+      "get": {
+        "tags": [
+          "(OpenApi)运营商信息管理"
+        ],
+        "summary": "运营商信息列表",
+        "operationId": "pageList",
+        "parameters": [
+          {
+            "name": "pageNum",
+            "in": "query",
+            "description": "页码",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "description": "页码",
+              "example": 1,
+              "minimum": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "页大小",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "description": "页大小",
+              "example": 10,
+              "maximum": 1000,
+              "minimum": 1
+            },
+            "example": 10
+          },
+          {
+            "name": "carrierName",
+            "in": "query",
+            "description": "运营商名称",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "运营商名称"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "description": "组织ID",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "description": "组织ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDataIotCarrierInfoResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi/batch/task/{id}/result": {
+      "get": {
+        "tags": [
+          "openAPI"
+        ],
+        "summary": "查询任务结果",
+        "operationId": "queryTaskResult",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "任务ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomBatchTaskResultResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseRespWrapper"
                 }
               }
             }
@@ -130,88 +2007,2158 @@
       }
     }
   },
-  "webhooks": {
-    "/plant/webhook": {
-      "post": {
-        "description": "Information about a new plant added to the store",
-        "requestBody": {
-          "description": "Plant added to the store",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/NewPlant"
-              }
+  "components": {
+    "schemas": {
+      "BaseResp": {},
+      "BaseRespWrapper": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "obj": {
+            "$ref": "#/components/schemas/BaseResp"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ProfileActivationResultReq": {
+        "type": "object",
+        "properties": {
+          "iccid": {
+            "type": "string",
+            "refType": null
+          },
+          "actionType": {
+            "type": "string",
+            "description": "null(枚举名或值)",
+            "enum": [
+              "CART_STATUS:1",
+              "ORDER_STATUS:2",
+              "CARD_PLAN_DATA_EXHAUSTION:3",
+              "ANP_STATUS_CHANGE:4",
+              "PROFILE_APPLY:5"
+            ],
+            "refType": null
+          },
+          "success": {
+            "type": "boolean",
+            "refType": null
+          },
+          "originStatus": {
+            "type": "string",
+            "description": "null(枚举名或值)",
+            "enum": [
+              "STORE:STORE",
+              "TEST_READY:TEST_READY",
+              "ACTIVATED:ACTIVATED",
+              "DEACTIVATED:DEACTIVATED",
+              "RETIRED:RETIRED",
+              "COOLING:COOLING",
+              "O_ACTIVE:1",
+              "O_SUSPENDED:2",
+              "O_INACTIVE:3",
+              "O_UNUSED:4",
+              "O_ORDER_FAILED:5",
+              "O_ACTIVE_FAILED:6",
+              "O_ORDERING:10",
+              "O_ACTIVATING:11",
+              "O_SUSPENDING:12",
+              "O_CANCELING:13"
+            ],
+            "refType": null
+          },
+          "currentStatus": {
+            "type": "string",
+            "description": "null(枚举名或值)",
+            "enum": [
+              "STORE:STORE",
+              "TEST_READY:TEST_READY",
+              "ACTIVATED:ACTIVATED",
+              "DEACTIVATED:DEACTIVATED",
+              "RETIRED:RETIRED",
+              "COOLING:COOLING",
+              "O_ACTIVE:1",
+              "O_SUSPENDED:2",
+              "O_INACTIVE:3",
+              "O_UNUSED:4",
+              "O_ORDER_FAILED:5",
+              "O_ACTIVE_FAILED:6",
+              "O_ORDERING:10",
+              "O_ACTIVATING:11",
+              "O_SUSPENDING:12",
+              "O_CANCELING:13"
+            ],
+            "refType": null
+          },
+          "serviceId": {
+            "type": "string",
+            "refType": null
+          },
+          "orderNo": {
+            "type": "string",
+            "refType": null
+          },
+          "failureReason": {
+            "type": "string",
+            "refType": null
+          }
+        }
+      },
+      "BooleanRes": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "是否成功"
+          }
+        }
+      },
+      "VehicleReplacementReq": {
+        "type": "object",
+        "properties": {
+          "oldEid": {
+            "type": "string",
+            "refType": null
+          },
+          "newEid": {
+            "type": "string",
+            "refType": null
+          }
+        },
+        "required": [
+          "newEid",
+          "oldEid"
+        ]
+      },
+      "SyncVehicleReq": {
+        "type": "object",
+        "properties": {
+          "triggerAllocation": {
+            "type": "boolean",
+            "description": "是否支持触发分配",
+            "refType": null
+          },
+          "list": {
+            "type": "array",
+            "description": "导入数组",
+            "items": {
+              "$ref": "#/components/schemas/VehicleDto"
+            },
+            "minItems": 1,
+            "refType": "VehicleDto"
+          }
+        },
+        "required": [
+          "list"
+        ]
+      },
+      "VehicleDto": {
+        "type": "object",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "eid",
+            "refType": null
+          },
+          "vin": {
+            "type": "string",
+            "description": "vin",
+            "refType": null
+          },
+          "vehicleTypeName": {
+            "type": "string",
+            "description": "车型名称",
+            "refType": null
+          },
+          "mcc": {
+            "type": "string",
+            "description": "销售国家编码",
+            "refType": null
+          }
+        },
+        "required": [
+          "eid"
+        ]
+      },
+      "BatchImportResultItem": {
+        "type": "object",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "EID",
+            "refType": null
+          },
+          "notifyId": {
+            "type": "string",
+            "description": "通知id",
+            "refType": null
+          },
+          "subTranIds": {
+            "type": "array",
+            "description": "子事务id",
+            "items": {
+              "type": "string"
+            },
+            "refType": "string"
+          },
+          "msg": {
+            "type": "string",
+            "description": "错误原因",
+            "refType": null
+          },
+          "success": {
+            "type": "boolean",
+            "description": "成功状态",
+            "refType": null
+          },
+          "i18Msg": {
+            "$ref": "#/components/schemas/IBaseImportDto",
+            "writeOnly": true,
+            "refType": "IBaseImportDto"
+          }
+        }
+      },
+      "IBaseImportDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "refType": null
+          },
+          "i18Msg": {
+            "writeOnly": true,
+            "refType": null
+          },
+          "msg": {
+            "type": "string",
+            "refType": null
+          }
+        }
+      },
+      "SyncVehicleResp": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "array",
+            "description": "批量导入结果数组",
+            "items": {
+              "$ref": "#/components/schemas/BatchImportResultItem"
+            }
+          }
+        }
+      },
+      "LpaProfileApplyReq": {
+        "type": "object",
+        "description": "lpa码号下发请求",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "eid",
+            "minLength": 1,
+            "refType": null
+          },
+          "mcc": {
+            "type": "string",
+            "description": "mcc",
+            "refType": null
+          },
+          "imei": {
+            "type": "string",
+            "description": "imei",
+            "refType": null
+          },
+          "eventPayload": {
+            "type": "string",
+            "description": "事件载体",
+            "refType": null
+          }
+        },
+        "required": [
+          "eid",
+          "mcc"
+        ]
+      },
+      "LpaDataInfo": {
+        "type": "object",
+        "properties": {
+          "transactionId": {
+            "type": "string"
+          },
+          "notifyId": {
+            "type": "string"
+          },
+          "subTranIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "OpenNotifyConfigReq": {
+        "type": "object",
+        "properties": {
+          "notifyEvents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "refType": "string"
+          },
+          "authProperties": {
+            "$ref": "#/components/schemas/RedteaAuthProperties",
+            "description": "认证配置",
+            "refType": "RedteaAuthProperties"
+          },
+          "notifyUrl": {
+            "type": "string",
+            "description": "通知地址",
+            "minLength": 1,
+            "refType": null
+          },
+          "type": {
+            "type": "string",
+            "description": "通知类型",
+            "enum": [
+              "DEF:0",
+              "END:1"
+            ],
+            "refType": null
+          },
+          "platformName": {
+            "type": "string",
+            "description": "平台名称",
+            "minLength": 1,
+            "refType": null
+          }
+        },
+        "required": [
+          "notifyEvents",
+          "notifyUrl",
+          "platformName"
+        ]
+      },
+      "RedteaAuthProperties": {
+        "type": "object",
+        "properties": {
+          "accessKey": {
+            "type": "string",
+            "description": "accessKey",
+            "refType": null
+          },
+          "secretKey": {
+            "type": "string",
+            "description": "secretKey",
+            "refType": null
+          }
+        }
+      },
+      "ProvisioningSwitchReq": {
+        "type": "object",
+        "description": "切换种子码号请求",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "EID",
+            "minLength": 1,
+            "refType": null
+          }
+        },
+        "required": [
+          "eid"
+        ]
+      },
+      "ProfileInfoInspectReq": {
+        "type": "object",
+        "description": "lp码号查询信息",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "EID",
+            "minLength": 1,
+            "refType": null
+          }
+        },
+        "required": [
+          "eid"
+        ]
+      },
+      "ProfileInfo": {
+        "type": "object",
+        "properties": {
+          "iccid": {
+            "type": "string",
+            "refType": null
+          },
+          "enable": {
+            "type": "boolean",
+            "refType": null
+          },
+          "type": {
+            "type": "string",
+            "description": "null(枚举名或值)",
+            "enum": [
+              "PLATFORM:1",
+              "NON_PLATFORM:2",
+              "SEED:3"
+            ],
+            "refType": null
+          }
+        }
+      },
+      "ProfileInfoResp": {
+        "type": "object",
+        "properties": {
+          "profiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProfileInfo"
+            }
+          }
+        }
+      },
+      "DownloadOrSwitchProfileReq": {
+        "type": "object",
+        "description": "下载或切换码号请求",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "EID",
+            "minLength": 1,
+            "refType": null
+          },
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "minLength": 1,
+            "refType": null
+          }
+        },
+        "required": [
+          "eid",
+          "iccid"
+        ]
+      },
+      "ProfileInfoReq": {
+        "type": "object",
+        "description": "lp码号信息",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "EID",
+            "minLength": 1,
+            "refType": null
+          },
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "minLength": 1,
+            "refType": null
+          }
+        },
+        "required": [
+          "eid",
+          "iccid"
+        ]
+      },
+      "DownloadProfileReq": {
+        "type": "object",
+        "description": "下载码号请求",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "EID",
+            "minLength": 1,
+            "refType": null
+          },
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "minLength": 1,
+            "refType": null
+          }
+        },
+        "required": [
+          "eid",
+          "iccid"
+        ]
+      },
+      "DeleteProfileReq": {
+        "type": "object",
+        "description": "删除码号请求",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "EID",
+            "minLength": 1,
+            "refType": null
+          },
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "minLength": 1,
+            "refType": null
+          }
+        },
+        "required": [
+          "eid",
+          "iccid"
+        ]
+      },
+      "SwitchProfileReq": {
+        "type": "object",
+        "description": "切换码号请求",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "EID",
+            "minLength": 1,
+            "refType": null
+          },
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "minLength": 1,
+            "refType": null
+          }
+        },
+        "required": [
+          "eid",
+          "iccid"
+        ]
+      },
+      "BatchImportDeviceReq": {
+        "type": "object",
+        "description": "批量导入设备请求",
+        "properties": {
+          "deviceGroupName": {
+            "type": "string",
+            "description": "设备组名称",
+            "refType": null
+          },
+          "devices": {
+            "type": "array",
+            "description": "设备信息列表",
+            "items": {
+              "$ref": "#/components/schemas/DeviceImportInfo"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "refType": "DeviceImportInfo"
+          }
+        },
+        "required": [
+          "devices"
+        ]
+      },
+      "DeviceImportInfo": {
+        "type": "object",
+        "description": "设备信息",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "设备eid",
+            "refType": null
+          },
+          "imei": {
+            "type": "string",
+            "description": "设备imei",
+            "refType": null
+          }
+        }
+      },
+      "OpenAPIBatchResult": {
+        "type": "object",
+        "properties": {
+          "batchId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "批量任务结果ID"
+          }
+        }
+      },
+      "AcInfo": {
+        "type": "object",
+        "description": "AC信息",
+        "properties": {
+          "iccid": {
+            "type": "string",
+            "minLength": 1,
+            "refType": null
+          },
+          "ac": {
+            "type": "string",
+            "minLength": 1,
+            "refType": null
+          },
+          "cc": {
+            "type": "string",
+            "refType": null
+          }
+        },
+        "required": [
+          "ac",
+          "iccid"
+        ]
+      },
+      "BatchImportAcReq": {
+        "type": "object",
+        "description": "批量导入AC请求",
+        "properties": {
+          "carrierName": {
+            "type": "string",
+            "description": "运营商名称,必须属于当前组织，且存在",
+            "refType": null
+          },
+          "carrierCode": {
+            "type": "string",
+            "description": "运营商Code,必须属于当前组织，且存在",
+            "refType": null
+          },
+          "groupName": {
+            "type": "string",
+            "description": "分组名称,必须属于当前组织",
+            "refType": null
+          },
+          "profileType": {
+            "type": "string",
+            "description": "码号类型",
+            "enum": [
+              "NON:-1",
+              "TEST:0",
+              "PROD:1"
+            ],
+            "refType": null
+          },
+          "checkMode": {
+            "type": "string",
+            "description": "校验模式",
+            "enum": [
+              "LOCAL_CHECK:0",
+              "REMOTE_CMP_CHECK:1"
+            ],
+            "refType": null
+          },
+          "acInfos": {
+            "type": "array",
+            "description": "AC信息列表",
+            "items": {
+              "$ref": "#/components/schemas/AcInfo"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "refType": "AcInfo"
+          }
+        },
+        "required": [
+          "acInfos"
+        ]
+      },
+      "DownloadAc": {
+        "type": "object",
+        "properties": {
+          "deviceId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "设备id",
+            "refType": null
+          },
+          "ac": {
+            "type": "string",
+            "description": "AC",
+            "minLength": 1,
+            "refType": null
+          },
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "refType": null
+          },
+          "cc": {
+            "type": "string",
+            "description": "cc",
+            "refType": null
+          },
+          "acGroupId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "码号组ID",
+            "refType": null
+          },
+          "profileId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "AC ID",
+            "refType": null
+          },
+          "operatorId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "运营商ID",
+            "refType": null
+          },
+          "platformProfileType": {
+            "type": "string",
+            "description": "平台码号类型",
+            "enum": [
+              "NON:-1",
+              "TEST:0",
+              "PROD:1"
+            ],
+            "refType": null
+          }
+        },
+        "required": [
+          "ac",
+          "deviceId",
+          "iccid",
+          "operatorId",
+          "platformProfileType"
+        ]
+      },
+      "DataResString": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          }
+        }
+      },
+      "DeleteProfileResp": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "是否成功"
+          },
+          "result": {
+            "type": "integer",
+            "format": "int32",
+            "description": "0 同步 1 是异步"
+          }
+        }
+      },
+      "AddOrUpdateDevice": {
+        "type": "object",
+        "properties": {
+          "deviceCode": {
+            "type": "string",
+            "description": "设备code",
+            "refType": null
+          },
+          "eid": {
+            "type": "string",
+            "description": "设备eid",
+            "refType": null
+          },
+          "imei": {
+            "type": "string",
+            "description": "设备imei",
+            "refType": null
+          },
+          "deviceName": {
+            "type": "string",
+            "description": "设备名称",
+            "refType": null
+          },
+          "deviceTag": {
+            "type": "string",
+            "description": "设备备注",
+            "refType": null
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号",
+            "refType": null
+          },
+          "protocolType": {
+            "type": "string",
+            "description": "协议类型",
+            "enum": [
+              "SGP_32:SGP_32",
+              "REDTEA_2122:SGP_22",
+              "CLOUD_LPA:CLOUD_LPA",
+              "DEFAULT:DEFAULT"
+            ],
+            "refType": null
+          }
+        }
+      },
+      "AddOrUpdateDeviceReq": {
+        "type": "object",
+        "properties": {
+          "deviceGroupName": {
+            "type": "string",
+            "description": "设备组名称",
+            "refType": null
+          },
+          "devices": {
+            "type": "array",
+            "description": "设备集合",
+            "items": {
+              "$ref": "#/components/schemas/AddOrUpdateDevice"
+            },
+            "maxItems": 100,
+            "minItems": 0,
+            "refType": "AddOrUpdateDevice"
+          }
+        }
+      },
+      "AddOrUpdateDeviceRes": {
+        "type": "object",
+        "properties": {
+          "deviceCode": {
+            "type": "string",
+            "description": "设备code",
+            "refType": null
+          },
+          "eid": {
+            "type": "string",
+            "description": "设备eid",
+            "refType": null
+          },
+          "imei": {
+            "type": "string",
+            "description": "设备imei",
+            "refType": null
+          },
+          "deviceName": {
+            "type": "string",
+            "description": "设备名称",
+            "refType": null
+          },
+          "deviceTag": {
+            "type": "string",
+            "description": "设备备注",
+            "refType": null
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号",
+            "refType": null
+          },
+          "protocolType": {
+            "type": "string",
+            "description": "协议类型",
+            "enum": [
+              "SGP_32:SGP_32",
+              "REDTEA_2122:SGP_22",
+              "CLOUD_LPA:CLOUD_LPA",
+              "DEFAULT:DEFAULT"
+            ],
+            "refType": null
+          },
+          "success": {
+            "type": "boolean",
+            "description": "是否成功",
+            "refType": null
+          },
+          "message": {
+            "type": "string",
+            "description": "错误信息",
+            "refType": null
+          }
+        }
+      },
+      "DataResListAddOrUpdateDeviceRes": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddOrUpdateDeviceRes"
+            }
+          }
+        }
+      },
+      "DeviceImportAndAllocateData": {
+        "type": "object",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "EID",
+            "refType": null
+          },
+          "imei": {
+            "type": "string",
+            "description": "IMEI",
+            "refType": null
+          },
+          "deviceName": {
+            "type": "string",
+            "description": "设备名称",
+            "refType": null
+          },
+          "deviceTag": {
+            "type": "string",
+            "description": "设备备注",
+            "refType": null
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号",
+            "refType": null
+          },
+          "ac": {
+            "type": "string",
+            "description": "AC",
+            "refType": null
+          },
+          "cc": {
+            "type": "string",
+            "description": "cc",
+            "refType": null
+          },
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "refType": null
+          },
+          "initIccid": {
+            "type": "string",
+            "description": "INIT ICCID",
+            "refType": null
+          }
+        },
+        "required": [
+          "eid",
+          "iccid",
+          "imei"
+        ]
+      },
+      "DeviceImportAndAllocateReq": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "分配模式",
+            "enum": [
+              "LOCAL_CHECK:0",
+              "REMOTE_CMP_CHECK:1"
+            ],
+            "refType": null
+          },
+          "deviceGroupName": {
+            "type": "string",
+            "description": "设备组名称",
+            "refType": null
+          },
+          "acGroupCode": {
+            "type": "string",
+            "description": "码号组编号",
+            "refType": null
+          },
+          "carrierName": {
+            "type": "string",
+            "description": "运营商",
+            "refType": null
+          },
+          "carrierCode": {
+            "type": "string",
+            "description": "运营商Code",
+            "refType": null
+          },
+          "profileType": {
+            "type": "string",
+            "description": "码号类型",
+            "enum": [
+              "NON:-1",
+              "TEST:0",
+              "PROD:1"
+            ],
+            "refType": null
+          },
+          "dataList": {
+            "type": "array",
+            "description": "设备集合",
+            "items": {
+              "$ref": "#/components/schemas/DeviceImportAndAllocateData"
+            },
+            "refType": "DeviceImportAndAllocateData"
+          }
+        }
+      },
+      "ImportAndAllocateResultRes": {
+        "type": "object",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "设备ID",
+            "title": "设备ID",
+            "refType": null
+          },
+          "imei": {
+            "type": "string",
+            "description": "IMEI",
+            "title": "IMEI",
+            "refType": null
+          },
+          "deviceName": {
+            "type": "string",
+            "description": "ICCID",
+            "title": "ICCID",
+            "refType": null
+          },
+          "deviceTag": {
+            "type": "string",
+            "description": "设备标签",
+            "title": "设备标签",
+            "refType": null
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号",
+            "title": "设备型号",
+            "refType": null
+          },
+          "ac": {
+            "type": "string",
+            "description": "设备厂商",
+            "title": "设备厂商",
+            "refType": null
+          },
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "title": "ICCID",
+            "refType": null
+          },
+          "initIccid": {
+            "type": "string",
+            "description": "initIccid",
+            "title": "initIccid",
+            "refType": null
+          },
+          "cc": {
+            "type": "string",
+            "description": "CC",
+            "title": "CC",
+            "refType": null
+          },
+          "profileCode": {
+            "type": "string",
+            "description": "码号编号",
+            "title": "码号编号",
+            "refType": null
+          },
+          "deviceCode": {
+            "type": "string",
+            "description": "设备编号",
+            "title": "设备编号",
+            "refType": null
+          },
+          "msg": {
+            "type": "string",
+            "description": "失败描述",
+            "title": "失败描述",
+            "refType": null
+          },
+          "success": {
+            "type": "boolean",
+            "description": "是否成功",
+            "title": "是否成功",
+            "refType": null
+          }
+        },
+        "required": [
+          "iccid"
+        ]
+      },
+      "OpenImportAndAllocateRes": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "分配模式",
+            "enum": [
+              "LOCAL_CHECK:0",
+              "REMOTE_CMP_CHECK:1"
+            ]
+          },
+          "deviceGroupName": {
+            "type": "string",
+            "description": "设备组名称"
+          },
+          "deviceGroupCode": {
+            "type": "string",
+            "description": "设备组编号"
+          },
+          "acGroupCode": {
+            "type": "string",
+            "description": "码号组编号"
+          },
+          "dataList": {
+            "type": "array",
+            "description": "设备集合",
+            "items": {
+              "$ref": "#/components/schemas/ImportAndAllocateResultRes"
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": "Return a 200 status to indicate that the data was received successfully"
+        "required": [
+          "acGroupCode",
+          "deviceGroupCode"
+        ]
+      },
+      "OpenDownloadAc": {
+        "type": "object",
+        "properties": {
+          "deviceCode": {
+            "type": "string",
+            "description": "设备编号",
+            "refType": null
+          },
+          "eid": {
+            "type": "string",
+            "description": "EID",
+            "refType": null
+          },
+          "profileCode": {
+            "type": "string",
+            "description": "码号编号",
+            "refType": null
+          },
+          "ac": {
+            "type": "string",
+            "description": "AC",
+            "minLength": 1,
+            "refType": null
+          },
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "minLength": 1,
+            "refType": null
+          },
+          "cc": {
+            "type": "string",
+            "description": "cc",
+            "refType": null
+          },
+          "acGroupCode": {
+            "type": "string",
+            "description": "码号组ID",
+            "refType": null
+          },
+          "carrierName": {
+            "type": "string",
+            "description": "运营商",
+            "refType": null
+          },
+          "carrierCode": {
+            "type": "string",
+            "description": "运营商Code",
+            "refType": null
+          },
+          "platformProfileType": {
+            "type": "string",
+            "description": "平台码号类型",
+            "enum": [
+              "NON:-1",
+              "TEST:0",
+              "PROD:1"
+            ],
+            "refType": null
+          },
+          "deviceId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          }
+        },
+        "required": [
+          "ac",
+          "iccid"
+        ]
+      },
+      "BatchAllocationAcReq": {
+        "type": "object",
+        "description": "批量分配AC请求",
+        "properties": {
+          "deviceList": {
+            "type": "array",
+            "description": "AC信息列表",
+            "items": {
+              "$ref": "#/components/schemas/DeviceInfo"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "refType": "DeviceInfo"
+          }
+        },
+        "required": [
+          "deviceList"
+        ]
+      },
+      "DeviceInfo": {
+        "type": "object",
+        "description": "AC信息",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "设备eid",
+            "minLength": 1,
+            "refType": null
+          },
+          "imei": {
+            "type": "string",
+            "description": "设备imei",
+            "refType": null
+          },
+          "vin": {
+            "type": "string",
+            "refType": null
+          },
+          "mcc": {
+            "type": "string",
+            "minLength": 1,
+            "refType": null
+          }
+        },
+        "required": [
+          "eid",
+          "mcc"
+        ]
+      },
+      "OpenAPIApnQueryReq": {
+        "type": "object",
+        "description": "APN查询请求",
+        "properties": {
+          "iccidList": {
+            "type": "array",
+            "description": "ICCID列表",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "refType": "string"
+          }
+        },
+        "required": [
+          "iccidList"
+        ]
+      },
+      "ApnInfo": {
+        "type": "object",
+        "properties": {
+          "apn": {
+            "type": "string",
+            "refType": null
+          },
+          "usName": {
+            "type": "string",
+            "refType": null
+          },
+          "accessPoint": {
+            "type": "string",
+            "refType": null
+          },
+          "type": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "typeSn": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          }
+        }
+      },
+      "ProfileConfig": {
+        "type": "object",
+        "properties": {
+          "configVersion": {
+            "type": "string",
+            "description": "配置版本",
+            "refType": null
+          },
+          "supportEcall": {
+            "type": "boolean",
+            "description": "是否支持eCall",
+            "refType": null
+          },
+          "mccmnc": {
+            "type": "string",
+            "description": "MCCMNC",
+            "refType": null
+          }
+        }
+      },
+      "ProfileResData": {
+        "type": "object",
+        "properties": {
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "refType": null
+          },
+          "profileClass": {
+            "type": "integer",
+            "format": "int32",
+            "description": "码号类型 0 测试卡 1 种子卡 2 业务卡 3 SIM",
+            "refType": null
+          },
+          "version": {
+            "type": "string",
+            "description": "版本号",
+            "refType": null
+          },
+          "profileType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "码号类型 0 测试 1 商用",
+            "refType": null
+          },
+          "apnInfos": {
+            "type": "array",
+            "description": "APN信息",
+            "items": {
+              "$ref": "#/components/schemas/ApnInfo"
+            },
+            "refType": "ApnInfo"
+          },
+          "config": {
+            "$ref": "#/components/schemas/ProfileConfig",
+            "description": "配置信息",
+            "refType": "ProfileConfig"
+          }
+        }
+      },
+      "QueryApnInfoResp": {
+        "type": "object",
+        "description": "APN INFO Resp",
+        "properties": {
+          "acInfoList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProfileResData"
+            }
+          }
+        }
+      },
+      "AcGroupListQuery": {
+        "type": "object",
+        "properties": {
+          "orgId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "组织id",
+            "refType": null
+          },
+          "pageNum": {
+            "type": "integer",
+            "format": "int32",
+            "description": "页码",
+            "minimum": 1,
+            "refType": null
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "每页条数",
+            "minimum": 1,
+            "refType": null
+          },
+          "groupName": {
+            "type": "string",
+            "description": "分组名称",
+            "refType": null
+          },
+          "groupCode": {
+            "type": "string",
+            "description": "分组code",
+            "refType": null
+          },
+          "mcc": {
+            "type": "string",
+            "description": "mcc(多个用|隔开)",
+            "refType": null
+          },
+          "groupId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "分组id",
+            "refType": null
+          }
+        },
+        "required": [
+          "pageNum",
+          "pageSize"
+        ]
+      },
+      "PageDataQueryProfileGroupListResp": {
+        "type": "object",
+        "properties": {
+          "pageDataList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QueryProfileGroupListResp"
+            }
+          },
+          "pageParam": {
+            "$ref": "#/components/schemas/PageParam"
+          }
+        }
+      },
+      "PageParam": {
+        "type": "object",
+        "properties": {
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "pageNum": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          }
+        }
+      },
+      "QueryProfileGroupListResp": {
+        "type": "object",
+        "properties": {
+          "acGroupId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "码号组id",
+            "refType": null
+          },
+          "acGroupName": {
+            "type": "string",
+            "description": "码号组名称",
+            "refType": null
+          },
+          "acCount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ac数量",
+            "refType": null
+          },
+          "code": {
+            "type": "string",
+            "description": "码号组code",
+            "refType": null
+          },
+          "orgId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "组织id",
+            "refType": null
+          },
+          "acRemainNum": {
+            "type": "integer",
+            "format": "int64",
+            "description": "剩余可用AC数量",
+            "refType": null
+          },
+          "description": {
+            "type": "string",
+            "description": "描述",
+            "refType": null
+          },
+          "createTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建时间",
+            "refType": null
+          },
+          "updateTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "更新时间",
+            "refType": null
+          },
+          "mccList": {
+            "type": "array",
+            "description": "mcc列表",
+            "items": {
+              "type": "string"
+            },
+            "refType": "string"
+          },
+          "syncMccToDevice": {
+            "type": "boolean",
+            "description": "是否同步mcc到设备",
+            "refType": null
+          },
+          "supportEcall": {
+            "type": "boolean",
+            "description": "是否支持ecall",
+            "refType": null
+          },
+          "syncEcallToDevice": {
+            "type": "boolean",
+            "description": "是否同步ecall到设备",
+            "refType": null
+          },
+          "resourceId": {
+            "type": "string",
+            "description": "资源id",
+            "refType": null
+          },
+          "carrierId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "运营商id",
+            "refType": null
+          }
+        }
+      },
+      "DeviceResp": {
+        "type": "object",
+        "description": "设备列表响应",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "设备eid",
+            "refType": null
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "设备deviceId",
+            "refType": null
+          },
+          "imei": {
+            "type": "string",
+            "description": "设备imei",
+            "refType": null
+          },
+          "onlineStatus": {
+            "type": "string",
+            "description": "在线状态 0离线1在线",
+            "enum": [
+              "SUBSCRIBED:2",
+              "ONLINE:1",
+              "OFFLINE:0"
+            ],
+            "refType": null
+          },
+          "deviceProfileStatus": {
+            "type": "string",
+            "description": "码号状态: ENABLE 启用，DISABLE 停用，NO PROFILE 无码号，IDLE 空闲",
+            "enum": [
+              "NONE:0",
+              "IDLE:1",
+              "ENABLE:2",
+              "DISABLE:3"
+            ],
+            "refType": null
+          },
+          "profileCount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "码号数量",
+            "refType": null
+          },
+          "boundVehicleStatus": {
+            "type": "string",
+            "description": "装车状态 0未装车 1已装车",
+            "refType": null
+          },
+          "createTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建时间",
+            "refType": null
+          },
+          "activateDate": {
+            "type": "integer",
+            "format": "int64",
+            "description": "首次激活时间",
+            "refType": null
+          },
+          "lastPullTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "最后连接时间",
+            "refType": null
+          },
+          "organizationName": {
+            "type": "string",
+            "description": "组织名称",
+            "refType": null
+          }
+        }
+      },
+      "PageDataDeviceResp": {
+        "type": "object",
+        "properties": {
+          "pageDataList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceResp"
+            }
+          },
+          "pageParam": {
+            "$ref": "#/components/schemas/PageParam"
+          }
+        }
+      },
+      "DeviceDetailResp": {
+        "type": "object",
+        "description": "设备详情响应",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "设备eid"
+          },
+          "deviceId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "设备deviceId"
+          },
+          "imei": {
+            "type": "string",
+            "description": "设备imei"
+          },
+          "onlineStatus": {
+            "type": "string",
+            "description": "在线状态 0离线1在线",
+            "enum": [
+              "SUBSCRIBED:2",
+              "ONLINE:1",
+              "OFFLINE:0"
+            ]
+          },
+          "deviceProfileStatus": {
+            "type": "string",
+            "description": "码号状态: ENABLE 启用，DISABLE 停用，NO PROFILE 无码号，UNKNOWN 未知，IDLE 空闲",
+            "enum": [
+              "NONE:0",
+              "IDLE:1",
+              "ENABLE:2",
+              "DISABLE:3"
+            ]
+          },
+          "vin": {
+            "type": "string",
+            "description": "vin"
+          },
+          "profileCount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "码号数量"
+          },
+          "boundVehicleStatus": {
+            "type": "string",
+            "description": "装车状态 0未装车 1已装车"
+          },
+          "createTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建时间"
+          },
+          "activateDate": {
+            "type": "integer",
+            "format": "int64",
+            "description": "首次激活时间"
+          },
+          "lastPullTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "最后连接时间"
+          },
+          "organizationName": {
+            "type": "string",
+            "description": "组织名称"
+          },
+          "deviceProfiles": {
+            "type": "array",
+            "description": "设备码号列表",
+            "items": {
+              "$ref": "#/components/schemas/DeviceProfile"
+            }
+          }
+        }
+      },
+      "DeviceProfile": {
+        "type": "object",
+        "description": "设备码号信息",
+        "properties": {
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "refType": null
+          },
+          "operator": {
+            "type": "string",
+            "description": "运营商",
+            "refType": null
+          },
+          "status": {
+            "type": "string",
+            "description": "状态: IDLE, ENABLED, DISABLED, DELETED",
+            "enum": [
+              "IDLE:0",
+              "ENABLE:1",
+              "DISABLE:2",
+              "DELETED:3"
+            ],
+            "refType": null
+          },
+          "origin": {
+            "type": "string",
+            "description": "来源: AUTO_CREATE 终端内置的码号, BATCH_IMPORT 批量码号导入, BATCH_AC_ALLOCATE 批量码号分配, DOWNLOAD 下载, OPEN_API OPENAPI 触发分配",
+            "enum": [
+              "AUTO_CREATE:1",
+              "BATCH_IMPORT:2",
+              "BATCH_AC_ALLOCATE:3",
+              "DOWNLOAD:4",
+              "OPEN_API:5",
+              "CMP_ALLOCATE:6",
+              "RULE_ALLOCATE:7"
+            ],
+            "refType": null
+          },
+          "apn": {
+            "type": "string",
+            "description": "APN，多个用逗号分隔",
+            "refType": null
+          },
+          "type": {
+            "type": "string",
+            "description": "码号类型: 0测试 1商用",
+            "enum": [
+              "UN:-1",
+              "TEST:0",
+              "PROVISION:1",
+              "OPERATIONAL:2",
+              "SIM:3"
+            ],
+            "refType": null
+          }
+        }
+      },
+      "OpenQueryAcListItemResp": {
+        "type": "object",
+        "description": "AC列表查询响应项",
+        "properties": {
+          "groupName": {
+            "type": "string",
+            "description": "AC分组名称",
+            "refType": null
+          },
+          "ac": {
+            "type": "string",
+            "description": "AC",
+            "refType": null
+          },
+          "iccid": {
+            "type": "string",
+            "description": "ICCID",
+            "refType": null
+          },
+          "imei": {
+            "type": "string",
+            "description": "IMEI",
+            "refType": null
+          },
+          "cc": {
+            "type": "string",
+            "description": "CC",
+            "refType": null
+          },
+          "eid": {
+            "type": "string",
+            "description": "EID",
+            "refType": null
+          },
+          "boundStatus": {
+            "type": "boolean",
+            "description": "设备绑定状态 0未绑定 1绑定",
+            "refType": null
+          },
+          "createTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建时间",
+            "refType": null
+          },
+          "organizationName": {
+            "type": "string",
+            "description": "归属组织",
+            "refType": null
+          },
+          "type": {
+            "type": "string",
+            "description": "码号类型 0测试1商用",
+            "enum": [
+              "NON:-1",
+              "TEST:0",
+              "PROD:1"
+            ],
+            "refType": null
+          },
+          "profileStatus": {
+            "type": "string",
+            "description": "码号状态",
+            "enum": [
+              "IDLE:0",
+              "ENABLE:1",
+              "DISABLE:2",
+              "DELETED:3"
+            ],
+            "refType": null
+          },
+          "operatorId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "运营商id",
+            "refType": null
+          },
+          "operatorName": {
+            "type": "string",
+            "description": "运营商名称",
+            "refType": null
+          },
+          "acGroupCode": {
+            "type": "string",
+            "description": "码号组code",
+            "refType": null
+          }
+        }
+      },
+      "PageDataOpenQueryAcListItemResp": {
+        "type": "object",
+        "properties": {
+          "pageDataList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpenQueryAcListItemResp"
+            }
+          },
+          "pageParam": {
+            "$ref": "#/components/schemas/PageParam"
+          }
+        }
+      },
+      "OpenQueryAcGroupListResp": {
+        "type": "object",
+        "description": "AC分组列表查询响应",
+        "properties": {
+          "groupName": {
+            "type": "string",
+            "description": "AC分组名称",
+            "refType": null
+          },
+          "acCount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "AC总数",
+            "refType": null
+          },
+          "acRemainNum": {
+            "type": "integer",
+            "format": "int64",
+            "description": "剩余AC数",
+            "refType": null
+          },
+          "note": {
+            "type": "string",
+            "description": "备注",
+            "refType": null
+          },
+          "organizationName": {
+            "type": "string",
+            "description": "组织名称",
+            "refType": null
+          },
+          "acGroupCode": {
+            "type": "string",
+            "description": "码号组code",
+            "refType": null
+          }
+        }
+      },
+      "PageDataOpenQueryAcGroupListResp": {
+        "type": "object",
+        "properties": {
+          "pageDataList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpenQueryAcGroupListResp"
+            }
+          },
+          "pageParam": {
+            "$ref": "#/components/schemas/PageParam"
+          }
+        }
+      },
+      "EimLabelValue": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "EIM名称",
+            "refType": null
+          },
+          "value": {
+            "type": "string",
+            "description": "EIM ID",
+            "refType": null
+          }
+        }
+      },
+      "OpenEimLabelValueRes": {
+        "type": "object",
+        "properties": {
+          "eimLabelValueRes": {
+            "type": "array",
+            "description": "EIM信息",
+            "items": {
+              "$ref": "#/components/schemas/EimLabelValue"
+            }
+          }
+        }
+      },
+      "IotCarrierInfoResp": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "运营商ID",
+            "refType": null
+          },
+          "name": {
+            "type": "string",
+            "description": "运营商名称",
+            "refType": null
+          },
+          "supplierName": {
+            "type": "string",
+            "description": "运营商供应商名称",
+            "refType": null
+          },
+          "description": {
+            "type": "string",
+            "description": "运营商描述",
+            "refType": null
+          },
+          "domain": {
+            "type": "string",
+            "description": "运营商域名",
+            "refType": null
+          },
+          "createTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建时间",
+            "refType": null
+          },
+          "updateTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "更新时间",
+            "refType": null
+          },
+          "orgId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "所属组织ID",
+            "refType": null
+          },
+          "apnCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "运营商APN数量",
+            "refType": null
+          },
+          "managementApn": {
+            "type": "boolean",
+            "description": "是否管理APN",
+            "refType": null
+          },
+          "carrierCode": {
+            "type": "string",
+            "refType": null
+          }
+        }
+      },
+      "PageDataIotCarrierInfoResp": {
+        "type": "object",
+        "properties": {
+          "pageDataList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IotCarrierInfoResp"
+            }
+          },
+          "pageParam": {
+            "$ref": "#/components/schemas/PageParam"
+          }
+        }
+      },
+      "CustomBatchTaskResultResp": {
+        "type": "object",
+        "description": "批量任务结果响应",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "orgId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "language": {
+            "type": "string"
+          },
+          "customParam": {
+            "type": "string"
+          },
+          "batchResultCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "module": {
+            "type": "string"
+          },
+          "taskType": {
+            "type": "integer",
+            "format": "int32",
+            "description": "任务类型"
+          },
+          "href": {
+            "type": "string",
+            "description": "文件存储的blob云存储路径"
+          },
+          "originHref": {
+            "type": "string"
+          },
+          "taskStatus": {
+            "type": "integer",
+            "format": "int32",
+            "description": "任务状态: 1进行中 2成功 3失败"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32",
+            "description": "总数"
+          },
+          "success": {
+            "type": "integer",
+            "format": "int32",
+            "description": "成功数量"
+          },
+          "failed": {
+            "type": "integer",
+            "format": "int32",
+            "description": "失败数量"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "创建人"
+          },
+          "msg": {
+            "type": "integer",
+            "format": "int32",
+            "description": "失败原因: 0空文件 1无效表头 2未知异常"
+          },
+          "createTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建时间"
+          },
+          "endTime": {
+            "type": "integer",
+            "format": "int64",
+            "description": "完成时间"
+          },
+          "existSubData": {
+            "type": "boolean",
+            "description": "是否存在子数据"
+          },
+          "execTotal": {
+            "type": "integer",
+            "format": "int32",
+            "description": "执行中总数"
+          },
+          "msgCode": {
+            "type": "integer",
+            "format": "int32",
+            "description": "失败原因: 0空文件 1无效表头 2未知异常"
           }
         }
       }
     }
   },
-  "components": {
-    "schemas": {
-      "Plant": {
-        "required": [
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "name": {
-            "description": "The name of the plant",
-            "type": "string"
-          },
-          "tag": {
-            "description": "Tag to specify the type",
-            "type": "string"
-          }
-        }
-      },
-      "NewPlant": {
-        "allOf": [
+  "x-openapi": {
+    "x-setting": {
+      "customCode": 200,
+      "language": "zh-CN",
+      "enableSwaggerModels": true,
+      "swaggerModelName": "Swagger Models",
+      "enableReloadCacheParameter": false,
+      "enableAfterScript": true,
+      "enableDocumentManage": true,
+      "enableVersion": false,
+      "enableRequestCache": true,
+      "enableFilterMultipartApis": false,
+      "enableFilterMultipartApiMethodType": "POST",
+      "enableHost": false,
+      "enableHostText": "",
+      "enableDynamicParameter": false,
+      "enableDebug": true,
+      "enableFooter": true,
+      "enableFooterCustom": false,
+      "enableSearch": true,
+      "enableOpenApi": true,
+      "enableHomeCustom": true,
+      "homeCustomLocation": "# Device Mgmt API 接口文档\n\n## 项目介绍\n\n欢迎使用我们的API接口服务。本文档提供了API的详细说明，帮助开发人员快速了解和集成我们的服务。\n\n### 系统架构\n\n本系统采用微服务架构，主要包含以下模块：\n\n- **设备管理模块**：负责IoT设备的生命周期管理\n- **Ac管理模块**：Ac管理\n- **运营商**：运营商相关管理\n- **上下行日志**：上下行日志\n\n## 环境说明\n\n| 环境      | 基础地址                                              | 说明     |\n|---------|---------------------------------------------------|--------|\n| Dev     | https://aggregation-dev.staging.redteatest.com    | 用于开发测试 |\n| Qa      | https://iot-simlessly-qa.staging.redteatest.com     | 用于初步联调 |\n| Staging | https://iot-simlessly.staging.redteatest.com | 准生产    |\n| 生产环境    | https://iot.simlessly.com/                          | 生产环境接口 |\n\n## 通用规范\n\n### 请求格式\n\nAPI请求应遵循以下格式规范：\n\n- GET请求：参数通过URL Query Parameters传递\n- POST/PUT请求：数据通过JSON格式在请求体中传递\n- 文件上传：使用multipart/form-data格式\n\n\n### 状态码说明\n\n| 错误码  | 说明                     |\n| ------- | ------------------------ |\n| 200     | 成功                     |\n| 400     | 请求参数错误             |\n| 401     | 未授权或token已过期      |\n| 403     | 权限不足                 |\n| 404     | 资源不存在               |\n| 500     | 服务器内部错误           |\n\n\n### 业务状态码说明\n好的，我来重新整理表格，只包含Code和描述两列：\n\n| 状态码       | 描述 |\n|-----------|------|\n| 200       | 成功 |\n| F500      | 系统异常 |\n| F10001    | 参数非法 |\n| F10002    | 请求方式不支持 |\n| F10003    | 操作数据库异常 |\n| F10004    | 用户信息不合法 |\n| F100005   | 权限不足 |\n| F10006    | 组织id不合法 |\n| F10007    | 接口访问过快 |\n| F10010    | 事件不支持 |\n| F1000001  | 文件类型不合法 |\n| F1000002  | 设备不存在 |\n| F1000003  | 设备分组名称重复 |\n| F1000004  | 设备分组下存在设备 |\n| F1000005  | 不支持当前导入的模版 |\n| F1000006  | 设备不存在或权限不足 |\n| F1000006  | 设备不存在或EID/IMEI不匹配 |\n| F1000013  | IMEI或EID不能为空 |\n| F1000016  | 设备已经回收 |\n| F1000018  | 用户组织不匹配 |\n| F1000032  | 设备分组已删除 |\n| F1000033  | 设备组不存在 |\n| F1000038  | iccid已存在 |\n| F1000071  | 当前设备已有启用码号事件 |\n| F1000076  | 事件同步或保存失败 |\n| F1000077  | 当前码号不支持删除 |\n| F1000078  | 当前码号已存在正在执行的下载码号任务，或者当前任务状态不支持删除 |\n| F1000079  | 当前码号不支持重新下载 |\n| F1000080  | iccid或者ac已存在 |\n| F1000081  | eim不存在 |\n| F1000082  | 当前设备存在码号 |\n| F1000083  | 当前设备已删除 |\n| F1000084  | 当前码号不存在 |\n| F1000085  | 当前码号已经绑定设备 |\n| F1000086  | eim名称已经存在 |\n| F1000087  | 获取EIM信息时发生异常 |\n| F1000088  | EIM ID已存在 |\n| F1000089  | EIM删除设备时发生异常 |\n| F1000090  | 当前设备存在未执行完成的相同事件 |\n| F1000101  | 策略名称重复 |\n| F1000102  | 当前分组绑定了策略 |\n| F1000103  | 编辑策略到达上限 |\n| F1000104  | 当前码号不支持此操作 |\n| F1000105  | 当前设备存在未执行完成的回退事件 |\n| F1000106  | 码号下载失败 |\n| F1000107  | 当前码号没有权限操作 |\n| F1000108  | 设备已存在 |\n| F1000109  | 设备已更新 |\n| F1100110  | 策略不存在 |\n| F1100111  | 当前策略不支持刷新 |\n| F1100112  | 策略刷新频繁 |\n| F1100113  | 没有设备需要刷新 |\n| F1000110  | 码号分组名称重复 |\n| F1000111  | Cmp配置不存在 |\n| F1000112  | 码号分组不存在 |\n| F1000113  | 码号分组被使用中 |\n| F1000114  | 运营商不存在 |\n| F1000115  | 运营商名称存在 |\n| F1000116  | 运营商被使用中 |\n| F1000117  | EID/IMEI关系不匹配 |\n| F1000118  | 码号分组资源不足 |\n| F1000119  | 码号资源池申请过快 |\n| F1000120  | EID不合法 |\n| F1000121  | IMEI不合法 |\n| F1000122  | 码号分组code不存在 |\n| F1000123  | 申请Cmp码号不合法 |\n| F1000124  | ICCID资源不足 |\n| F1000125  | 动态申请码号必须需要eid/imei |\n| F1000126  | 设备已经被分配 |\n| F1000127  | 码号分组不能为空 |\n| F1000128  | 找不到策略 |\n| F1000129  | 策略名称或设备组已经存在 |\n| F1000130  | 保存失败 |\n| F1000131  | 修改失败 |\n| F1000132  | 保存失败 |\n| F1000133  | APN名称重复 |\n| F1000134  | 越权操作 |\n| F1000135  | 运营商重复 |\n| F1000136  | 国家重复 |\n| F1000137  | ac分配策略名称重复 |\n| F1000138  | 设备不在线 |\n| F1000139  | 监控策略名称存在 |\n| F1000140  | 监控策略已存在 |\n| F1000141  | 监控策略不存在 |\n| F1000142  | 启用状态的策略不能删除 |\n| F1000143  | 当前Ac策略不允许删除 |\n| F1000144  | Ac策略删除失败 |\n| F1000150  | 码号不是禁用状态 |\n| F1000151  | 配置下发任务正在执行 |\n| F1000152  | 找不到车辆 |\n| F1000153  | 测试分组不能分配 |\n| F1000154  | 当前分组已经被分配 |\n| F1000155  | 码号分组不属于当前策略 |\n| F1000156  | 事件不存在 |\n| F1000157  | 当前事件不支持下载日志 |\n| F1000158  | 日志下载失败 |\n| F1000159  | 当前码号存在未执行完成的其他任务 |\n| F1000160  | 组织id不能修改 |\n| F1000161  | 设备组已绑定设备 |\n| F1000162  | 目标设备组和原设备组不在同一个组织 |\n| F1000163  | 当前设备与码号组织不相同 |\n| F1000164  | 策略名称存在或设备组已经创建策略 |\n| F1000165  | 监控策略不存在 |\n| F1000166  | 策略名称存在或设备组模式已存在 |\n| F1000167  | Ac规则组不是手动模式 |\n| F1000168  | 激活码号失败 |\n| F1000169  | 车辆或者设备国家不属于当前码号组 |\n| F1000170  | 设备国家信息不存在 |\n| F10001701 | 车辆国家信息不存在 |\n| F1000171  | 设备分组存在策略 |\n| F1000172  | 码号已被分配 |\n| F1000173  | 当前设备不支持此操作 |\n| F1000300  | 该码号分组下已绑定设备，无法修改分组类型 |\n| F1000301  | 该码号分组下的码号与当前模式不匹配 |\n| F1000302  | 该CMP账号名称已被使用 |\n| F1000303  | 未找到对应的CMP配置信息 |\n| F1000304  | CMP配置解密失败，请检查配置信息 |\n| F1000305  | CMP账号验证失败，请检查账号信息 |\n| F1000307  | 该CMP账号下存在关联的运营商信息，无法删除 |\n| F1000308  | 未找到对应的CMP账号信息 |\n| F1000309  | 该码号分组检测模式必须为CMP检测模式 |\n| F1000310  | CMP账号被使用无法修改组织 |\n| F1000311  | 码号分组变更检查 |\n| F1000312  | 调用cmp接口返回异常 |\n| F1000313  | 码号状态异常 |\n| F1000314  | 请求参数异常 |\n| F1000315  | 可用码号不足 |\n| F1000316  | 新设备绑定了车辆 |\n| F1000317  | 设备EID和IMEI不匹配 |\n| F1000318  | EID和IMEI必须至少一个不为空 |\n| F1000319  | 设备EID和ICCID不匹配 |\n| F1000412  | eim配置模板不存在 |\n| F1000413  | eim设备签名证书无效 |\n| F1000414  | eim设备TLS证书无效 |\n| F1000415  | 渠道名称或AK已重复 |\n| F1000416  | 目标组织权限已分配EIM,EIM只能分配一个 |\n| F1000417  | eim配置存储异常 |\n| F1000418  | 有正在使用的设备,无法修改 |\n| F1000419  | EIM 删除失败 |\n| F1000420  | 平台SDK不支持或未上报 |\n| F1000421  | 国家码不存在 |\n| F1000422  | 策略未启用 |\n| F1000423  | 策略类型不支持 |\n| F1000424  | 必须指定MCC |\n| F1000425  | MCC关联的策略不存在 |\n| F1000426  | 码号组不相同 |\n| F1000427  | 码号组可用码号不足 |\n| F1000440  | 下发频繁 |\n| H110006   | 请求已过期 |\n| H110056   | 未指定访问密钥 |\n| H110057   | 访问密钥无效 |\n| H110065   | 未指定时间戳 |\n| H110084   | 未指定签名方法 |\n| H110105   | 未指定签名 |\n| H110106   | 请求体无效 |\n| H110107   | 请求参数无效 |\n| H110108   | 未指定请求ID |\n| H120035   | 签名验证失败 |\n| T1000500  | 获取组织树异常 |\n| G2000001  | 文件大小超出限制 |\n\n## 版本控制\n\nAPI版本控制采用URL路径方式，如：\n- `/api/v1/users` - API版本1\n- `/api/v2/users` - API版本2\n\n我们会在必要时发布新版本API，并保持旧版本的兼容性。\n\n## 版本更新记录\n\n| 版本号    | 更新内容                      |\n|--------|---------------------------|\n| v2.1.0 | 支持上下行日志等                  |\n| v2.1.5 | 调整Ac组织为可选,去除多余配置,支持商用码号下发 |\n\n## 常见问题\n\n### Q1: Token过期如何处理？\n\n当收到401错误且错误信息提示token过期时，请重新调用登录接口获取新token。\n\n### Q2: 如何处理大批量数据上传？\n\n对于大批量数据上传，建议使用分批次上传方式，每批不超过20000条记录。\n\n### Q3: API响应较慢怎么办？\n\n如遇API响应较慢，请检查网络连接，并确认请求参数是否合理。对于查询类接口，尽量使用合适的筛选条件减少返回数据量。\n\n\n---\n\n*文档最后更新时间：2025年9月30日* ",
+      "homeCustomPath": "classpath:markdown/home.md",
+      "enableGroup": true,
+      "enableResponseCode": true
+    },
+    "x-markdownFiles": [
+      {
+        "group": "device-mgmt-v2.1.6",
+        "name": "通知签名",
+        "children": [
           {
-            "$ref": "#/components/schemas/Plant"
-          },
-          {
-            "required": [
-              "id"
-            ],
-            "type": "object",
-            "properties": {
-              "id": {
-                "description": "Identification number of the plant",
-                "type": "integer",
-                "format": "int64"
-              }
-            }
+            "title": "消息通知 签名文档",
+            "content": "# 消息通知 签名文档\n\n| **名称              Name** | **类型 Type** | **MOC** | **描述 Description**                   | **示例 Example**                                             |\n| -------------------------- | :-----------: | ------- | -------------------------------------- | ------------------------------------------------------------ |\n| X-AccessCode               |    Header     | M       | Access key                             | cb0868065465619cbed24bf665838dc2                             |\n| X-SignType                 |    Header     | M       | 签名算法Signature algorithm            | OPEN_API_SIGN_V1                                             |\n| X-Timestamp                |    Header     | M       | 请求时间戳 Request timestamp           | 1728542394000                                                |\n| X-Signature                |    Header     | M       | 请求报文签名 Request message signature | 585EA5F5399A701B36A50639D46DB7C1AD86691A8BE508379E9FFB01D74FA8FA |\n| X-RequestID                |    Header     | M       | 请求唯一id Unique request ID           | 8693bd48-21a9-e89c-b20a-563f8f4c45d2                         |\n|                            |               |         |                                        |                                                              |\n\n> [!NOTE]\n>\n>  requestBody = multipart/*类型请求固定值为空字符串\n>\n>  The value of the request body with the type of multipart is fixed at empty strings.\n\n\n\n- Java Sgin\n\n```java\nString data = timestamp + requestId + accessKey + requestBody;\n// 签名算法 JAVA Signature algorithm JAVA\npublic static String hmacSHA256(String data, String secretKey) {\n        try {\n            Mac hmacSHA256 = Mac.getInstance(\"HmacSHA256\");\n            hmacSHA256.init(new SecretKeySpec(secretKey.getBytes(), \"HmacSHA256\"));\n            byte[] bytes = hmacSHA256.doFinal(message.getBytes(StandardCharsets.UTF_8));\n            return Hex.toHexString(bytes).toUpperCase();\n    } catch (NoSuchAlgorithmException | InvalidKeyException exception) {\n            log.error(\"sign by HmacSHA256 error.\", exception);\n    }\n}\n```\n\n- Js Sgin\n\n```js\nString data = timestamp + requestId + accessKey + requestBody;\nlet sign = CryptoJS.HmacSHA256(data, secretKey);\nsign = CryptoJS.enc.Hex.stringify(sign);\n```"
           }
         ]
       },
-      "Error": {
-        "required": [
-          "error",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "message": {
-            "type": "string"
+      {
+        "group": "OpenApi-v2.1.6",
+        "name": "OpenApi签名",
+        "children": [
+          {
+            "title": "Open Api 签名文档",
+            "content": "# Open Api 签名文档\n\n| **名称              Name** | **类型 Type** | **MOC** | **描述 Description**               | **示例 Example**                                             |\n|------------------------| :-----------: |---------|----------------------------------| ------------------------------------------------------------ |\n| AccessKey              |    Header     | M       | Access key                       | cb0868065465619cbed24bf665838dc2                             |\n| Timestamp              |    Header     | M       | 请求时间戳 Request timestamp          | 1728542394000                                                |\n| Signature              |    Header     | M       | 请求报文签名 Request message signature | 585EA5F5399A701B36A50639D46DB7C1AD86691A8BE508379E9FFB01D74FA8FA |\n| RequestId              |    Header     | M       | 请求唯一id Unique request ID         | 8693bd48-21a9-e89c-b20a-563f8f4c45d2                         |\n| Version                |    Header     | M       | 版本  V1.0                         |                                                              |\n| SignMethod             |    Header     | M       | 签名算法  HMAC-SHA256                |                                                              |\n\n> [!NOTE]\n>\n>  requestBody = multipart/*类型请求固定值为空字符串\n>\n>  The value of the request body with the type of multipart is fixed at empty strings.\n\n\n\n- Java Sgin\n\n```java\nString data = accessKey + timestamp + requestId + requestBody;\n// 签名算法 JAVA Signature algorithm JAVA\npublic static String HMACSHA256(String data, String accessSecret) throws Exception {\n    Mac sha256_HMAC = Mac.getInstance(\"HmacSHA256\");\n    SecretKeySpec secret_key = new SecretKeySpec(accessSecret.getBytes(StandardCharsets.UTF_8), \"HmacSHA256\");\n    sha256_HMAC.init(secret_key);\n    byte[] array = sha256_HMAC.doFinal(data.getBytes(StandardCharsets.UTF_8));\n    StringBuilder builder = new StringBuilder();\n    for (byte item : array) {\n        builder.append(Integer.toHexString((item & 0xFF) | 0x100), 1, 3);\n    }\n    return builder.toString().toUpperCase();\n}\n\n```\n\n- Js Sgin\n\n```js\nlet sign = CryptoJS.HmacSHA256(accessKey + timestamp + requestId + body, AccessSecret);\nsign = CryptoJS.enc.Hex.stringify(sign);\n\n```"
           }
-        }
+        ]
       }
-    },
-    "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "scheme": "bearer"
-      }
-    }
+    ]
   }
 }
